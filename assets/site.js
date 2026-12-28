@@ -14,8 +14,8 @@ if (buttons.length) {
 document.querySelectorAll('[data-copy]').forEach(b => {
   const label = b.textContent;
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Đã sao chép'; }
-    catch { b.textContent = 'Hãy chọn và sao chép email'; }
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.ok; }
+    catch { b.textContent = b.dataset.fail; }
     setTimeout(() => { b.textContent = label; }, 2000);
   });
 });
