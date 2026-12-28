@@ -51,7 +51,7 @@ F=[
  ["Dữ liệu Excel","Kiểm tra","Danh mục và SKU","Đơn hàng","Bộ chứng từ"],
  "Odoo 19, Python, QWeb, JavaScript, Docker"),
 ]
-# M: dự án quy mô nhỏ hơn, cùng cấu trúc với F. Trên CV chỉ hiện dòng mô tả để vừa một trang.
+# M: dự án quy mô nhỏ hơn, cùng cấu trúc với F.
 M=[
 ("noithat","Nội thất","Việt Nam – Mỹ","ERP thương mại nội thất","thuongmai tichhop",(2026,6),(2026,7),"Gửi đơn mua từ công ty tại Mỹ sang nhà máy Việt Nam; theo dõi container, ETD, ETA và vận đơn trên đơn mua.",
  ["Gửi đơn mua từ Odoo tại Mỹ sang hệ thống nhà máy qua API, không phải nhập lại bằng Excel hay email",

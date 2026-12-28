@@ -141,18 +141,19 @@ def build(lang):
 </div></div></section>
 <section id="congnghe" class="band" style="padding-top:0"><div class="in"><h2>{t("Công nghệ và ngôn ngữ")}</h2><dl>{tech}</dl></div></section>''')
 
-    # CV: tối đa 3 việc mỗi dự án (Linecraft 4) để bản PDF vừa một trang A4
+    # CV: đủ mô tả, việc đã làm và công nghệ; bản PDF hai trang A4 ẩn dòng công nghệ và việc thứ 4 của nhóm M
     def job(p):
-        done = p[8][:4 if p[0] == "linecraft" else 3] if p in F else [p[7]]
-        return f'<article class="job"><header><h3>{t(p[3])}</h3><span>{when(p)}</span></header><ul>{items(done)}</ul></article>'
+        return f'<article class="job{" sm" if p in M else ""}"><header><h3>{t(p[3])}</h3><span>{when(p)}</span></header><p>{t(p[7])}</p><ul>{items(p[8])}</ul><p class="tech">{t(p[10])}</p></article>'
     jobs = "".join(map(job, sorted(F + M, key=lambda p: (p[6] or (9999, 1), p[5]), reverse=True)))
     skills = "".join(f"<h2>{t(a)}</h2><p>{t(b)}</p>" for a, b in TECH)
+    can = "".join(f"<h3>{t(a)}</h3><p>{t(c)}</p>" for a, c in CAPS)
     others = "".join(f'<a class="btn" href="{up}{path(c, "cv")}" lang="{c}">{LANGS[c]["name"]}</a>' for c in LANGS if c != lang)
     page("cv", "CV Vương Văn Thông – Kỹ sư Odoo ERP", "CV của Vương Văn Thông, kỹ sư phần mềm Odoo ERP.", f'''<div class="cvbar"><a class="btn on" href="{cv_pdf}" download>{t("Tải PDF")}</a>{others}<a class="btn" href="{prof}">{t("Hồ sơ năng lực đầy đủ")}</a></div>
 <div class="cv"><aside>{photo}<h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p>
 <h2>{t("Liên hệ")}</h2><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="https://github.com/KuriKosho">github.com/KuriKosho</a></p><p><a href="{URL}{L["dir"]}">kurikosho.github.io/my_resume</a></p>
 {skills}
-<h2>{t("Học vấn")}</h2><p>{t("Công nghệ thông tin")}</p><p>{t("Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn")}</p></aside>
+<h2>{t("Học vấn")}</h2><p>{t("Công nghệ thông tin")}</p><p>{t("Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn")}</p>
+<div class="can"><h2>{t("Năng lực")}</h2>{can}</div></aside>
 <div class="body"><h2>{t("Tóm tắt")}</h2><p>{t("Hơn 3 năm phát triển phần mềm gồm ERP, web, di động và ứng dụng AI. Có kinh nghiệm phân tích yêu cầu, ánh xạ quy trình vào Odoo, phát triển module, tích hợp hệ thống ngoài và hỗ trợ triển khai. Làm việc trực tiếp với khách hàng để chuyển yêu cầu nghiệp vụ thành giải pháp kỹ thuật.")}</p>
 <h2>{t("Kinh nghiệm dự án")}</h2>{jobs}
 <h2>{t("Nghiên cứu và sản phẩm riêng")}</h2>
