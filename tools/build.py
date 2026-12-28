@@ -65,7 +65,7 @@ def build(lang):
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t(title)}</title>
 <meta name="description" content="{t(desc)}">
-<meta property="og:type" content="website"><meta property="og:title" content="{t(title)}"><meta property="og:description" content="{t(desc)}"><meta property="og:url" content="{full(lang)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{t(title)}"><meta property="og:description" content="{t(desc)}"><meta property="og:image" content="{URL}assets/avatar.jpg"><meta property="og:url" content="{full(lang)}">
 <link rel="canonical" href="{full(lang)}">{alt}<link rel="alternate" hreflang="x-default" href="{full(BASE)}">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,13 +85,15 @@ def build(lang):
     P = {p[0]: p for p in F + M}
     P["banve"] = ("banve", "AI đọc bản vẽ", "Đồ án tốt nghiệp")
 
+    photo = f'<img class="photo" src="{up}assets/avatar.jpg" width="480" height="600" alt="{t("Ảnh chân dung Vương Văn Thông")}">'
+
     # Trang chủ
     rack = "".join(f'<li{" class=wide" if i in ("linecraft", "nhua") else ""}><a href="{prof}#{i}"><b>{t(P[i][1])}</b><span>{t(P[i][2])}</span><i></i></a></li>'
                    for i in ("linecraft moda thucpham thuysan priority noithat vattu nhua thuebao dms marketing banve phuman chamcong").split())
     top = "".join(f'<div><h3>{t(p[3])}</h3><p>{t(p[7])}</p><a class="link" href="{prof}#{p[0]}">{t("Xem dự án")} {t(p[1])}</a></div>' for p in F[:3])
     cvs = "".join(f'<a class="btn{" on" if c == lang else ""}" href="{up}{path(c, "cv")}" lang="{c}">{LANGS[c]["name"]}</a>' for c in LANGS)
     page("home", "Vương Văn Thông – Kỹ sư Odoo ERP", "Portfolio của Vương Văn Thông, kỹ sư phần mềm Odoo ERP: sản xuất, kho, thương mại, tích hợp hệ thống và AI.", f'''<section id="top" class="band blue"><div class="in"><div>
-<h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p>
+<div class="who">{photo}<div><h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p></div></div>
 <p class="lead">{t("Tôi đưa quy trình thật của nhà máy, kho hàng và công ty thương mại vào Odoo: phân tích yêu cầu, viết module, nối thiết bị và dịch vụ bên ngoài, rồi theo hệ thống đến khi vận hành.")}</p>
 <div class="act"><a class="btn on" href="cv.html">{t("Xem CV")}</a><a class="btn" href="{prof}">{t("Hồ sơ năng lực")}</a></div>
 {facts}
@@ -121,7 +123,7 @@ def build(lang):
     tech = "".join(f"<div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>" for a, b in TECH)
     filt = "".join(f'<button type="button" id="f-{k}" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{t(n)}</button>' for k, n in (
         ("all", "Tất cả"), ("sanxuat", "Sản xuất"), ("thuongmai", "Thương mại"), ("tichhop", "Tích hợp"), ("nhansu", "Nhân sự"), ("ai", "AI")))
-    page("profile", "Hồ sơ năng lực – Vương Văn Thông", "Hồ sơ năng lực Odoo ERP: năng lực, 13 dự án, dòng thời gian, nghiên cứu AI và công nghệ.", f'''<section class="band blue phead"><div class="in"><h1>{t("Hồ sơ năng lực")}</h1><p class="lead">{t("Vương Văn Thông, kỹ sư phần mềm Odoo ERP. Phân tích nghiệp vụ, phát triển module, tích hợp và triển khai cho sản xuất, kho và thương mại.")}</p>
+    page("profile", "Hồ sơ năng lực – Vương Văn Thông", "Hồ sơ năng lực Odoo ERP: năng lực, 13 dự án, dòng thời gian, nghiên cứu AI và công nghệ.", f'''<section class="band blue phead"><div class="in">{photo}<h1>{t("Hồ sơ năng lực")}</h1><p class="lead">{t("Vương Văn Thông, kỹ sư phần mềm Odoo ERP. Phân tích nghiệp vụ, phát triển module, tích hợp và triển khai cho sản xuất, kho và thương mại.")}</p>
 <div class="act"><a class="btn on" href="{profile_pdf}" download>{t("Tải PDF")}</a><a class="btn" href="#duan">{t("Dự án")}</a><a class="btn" href="#thoigian">{t("Thời gian")}</a><a class="btn" href="#nghiencuu">{t("Nghiên cứu")}</a><a class="btn" href="#congnghe">{t("Công nghệ")}</a></div>{facts}</div></section>
 <section id="nangluc" class="band"><div class="in"><h2>{t("Năng lực")}</h2><div class="caps">{caps}</div></div></section>
 <section id="duan" class="band" style="padding-top:0"><div class="in"><h2>{t("Dự án tiêu biểu")}</h2>
@@ -146,7 +148,7 @@ def build(lang):
     skills = "".join(f"<h2>{t(a)}</h2><p>{t(b)}</p>" for a, b in TECH)
     others = "".join(f'<a class="btn" href="{up}{path(c, "cv")}" lang="{c}">{LANGS[c]["name"]}</a>' for c in LANGS if c != lang)
     page("cv", "CV Vương Văn Thông – Kỹ sư Odoo ERP", "CV của Vương Văn Thông, kỹ sư phần mềm Odoo ERP.", f'''<div class="cvbar"><a class="btn on" href="{cv_pdf}" download>{t("Tải PDF")}</a>{others}<a class="btn" href="{prof}">{t("Hồ sơ năng lực đầy đủ")}</a></div>
-<div class="cv"><aside><h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p>
+<div class="cv"><aside>{photo}<h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p>
 <h2>{t("Liên hệ")}</h2><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="https://github.com/KuriKosho">github.com/KuriKosho</a></p><p><a href="{URL}{L["dir"]}">kurikosho.github.io/my_resume</a></p>
 {skills}
 <h2>{t("Học vấn")}</h2><p>{t("Công nghệ thông tin (Cử nhân)")}</p><p>{t("Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn. Đang làm đồ án tốt nghiệp.")}</p></aside>

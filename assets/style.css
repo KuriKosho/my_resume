@@ -63,6 +63,13 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--or);tex
 @media(min-width:1378px){.dcv{padding-left:calc((100vw - 1240px)/2)!important}.dhs{padding-right:calc((100vw - 1240px)/2)!important}}
 .link{display:inline-block;margin-top:14px;color:var(--link);font-weight:600}
 .phead{padding-block:clamp(36px,5vw,64px)}.phead .lead{margin-top:14px}.phead .act{margin-bottom:26px}
+/* Ảnh chân dung */
+.photo{display:block;width:128px;height:auto;border-radius:4px;background:#fff}
+.who{display:flex;align-items:center;gap:22px;margin-bottom:20px}.who .role{margin-bottom:0}
+#top .who h1{font-size:clamp(32px,3.6vw,46px)}
+.phead .in{position:relative}.phead .photo{position:absolute;right:0;top:0;width:190px}
+.cv .photo{width:150px;margin-bottom:20px}
+@media(max-width:760px){.phead .photo{position:static;width:112px;margin-bottom:18px}.who{gap:16px}.who .photo{width:104px}}
 /* CV */
 .cvbar{display:flex;flex-wrap:wrap;gap:10px;max-width:1000px;margin:28px auto 0;padding:0 16px}
 .cvbar .btn{border-color:var(--link);color:var(--link)}.cvbar .btn.on{background:var(--or);border-color:var(--or);color:#1c1203}
@@ -82,4 +89,5 @@ nav [aria-current]{text-decoration:underline;text-decoration-color:var(--or);tex
 .cv{font-size:10px;line-height:1.36}.cv .body{padding-block:8mm 0}.cv aside{padding-block:8mm}.job{padding:4px 0}.job ul{margin-top:2px}.cv h2{margin:8px 0 4px}.cv aside a{font-size:9.4px}
 #thoigian{break-inside:avoid}.mail{font-size:14px}.phead .facts{margin-top:14px}
 .cv{min-height:296mm}.tl li{min-height:17px;font-size:11px}.key{margin-top:6px}#thoigian{padding-block:12px}#thoigian h2{margin-bottom:6px}dl div{padding:3px 0}#lienhe{padding-block:10px}#lienhe h2{font-size:17px;margin-bottom:4px}
-#thoigian h2{font-size:17px}.tl li,.ax{grid-template-columns:225px minmax(0,1fr) 110px}#nghiencuu,#congnghe{padding-block:8px}#banve .flow{margin:10px 0}#banve .flow li{font-size:9px;padding:4px 8px 4px 15px}#banve h3{font-size:14px}.own>div>div+div{margin-top:12px;padding-top:12px}.own p{margin-top:4px}}
+#thoigian h2{font-size:17px}.tl li,.ax{grid-template-columns:225px minmax(0,1fr) 110px}#nghiencuu,#congnghe{padding-block:8px}#banve .flow{margin:10px 0}#banve .flow li{font-size:9px;padding:4px 8px 4px 15px}#banve h3{font-size:14px}.own>div>div+div{margin-top:12px;padding-top:12px}.own p{margin-top:4px}
+.phead .photo{position:absolute;width:88px;margin:0}.cv .photo{width:30mm;margin-bottom:4mm}}
