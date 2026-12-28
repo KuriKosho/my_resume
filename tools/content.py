@@ -10,7 +10,7 @@ F=[
   "Tích hợp cổng thanh toán Helcim, Payarc; chương trình tích điểm, chiết khấu và bảng giá riêng theo khách"],
  ["Đại lý đặt hàng","Xếp pallet ảo","So cước LTL","Thanh toán","Vận đơn và theo dõi"],
  "Odoo 19 Enterprise, Python, OWL, REST API, webhook, Odoo.sh"),
-("nhua","Sản xuất nhựa","Sổ sản xuất và giá thành","ERP sản xuất nhựa","sanxuat",(2026,8),None,
+("nhua","Sản xuất nhựa","Sản xuất, giá thành","ERP sản xuất nhựa","sanxuat",(2026,8),None,
  "Bộ module Odoo 19 cho nhà máy sản phẩm nhựa, phủ từ dữ liệu khuôn và mã hàng đến lệnh sản xuất, chứng từ giao hàng và báo cáo giá thành tháng.",
  ["Sổ sản xuất tháng: nhập sản lượng và hao hụt mỗi ngày, hệ thống tạo lệnh sản xuất tương ứng",
   "Lệnh sản xuất nhiều đầu ra, phân bổ lô thành phẩm, hoàn tác và khóa lệnh",

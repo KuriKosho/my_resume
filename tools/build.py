@@ -83,13 +83,14 @@ def build(lang):
     facts = '<div class="facts">' + "".join(f"<div><b>{n}</b><span>{t(s)}</span></div>" for n, s in (
         ("3+", "năm kinh nghiệm"), ("13", "dự án ERP"), ("60+", "module Odoo"))) + "</div>"
     P = {p[0]: p for p in F + M}
-    P["banve"] = ("banve", "AI đọc bản vẽ", "Đồ án tốt nghiệp")
+    P["banve"] = ("banve", "AI đọc bản vẽ", "Báo giá nội thất")
+    P["reel"] = ("reel", "Reel Maker", "Dựng video AI")
 
     photo = f'<img class="photo" src="{up}assets/avatar.jpg" width="480" height="600" alt="{t("Ảnh chân dung Vương Văn Thông")}">'
 
     # Trang chủ
-    rack = "".join(f'<li{" class=wide" if i in ("linecraft", "nhua") else ""}><a href="{prof}#{i}"><b>{t(P[i][1])}</b><span>{t(P[i][2])}</span><i></i></a></li>'
-                   for i in ("linecraft moda thucpham thuysan priority noithat vattu nhua thuebao dms marketing banve phuman chamcong").split())
+    rack = "".join(f'<li{" class=wide" if i == "linecraft" else ""}><a href="{prof}#{i}"><b>{t(P[i][1])}</b><span>{t(P[i][2])}</span><i></i></a></li>'
+                   for i in ("linecraft moda thucpham thuysan priority noithat vattu nhua thuebao dms marketing banve reel phuman chamcong").split())
     top = "".join(f'<div><h3>{t(p[3])}</h3><p>{t(p[7])}</p><a class="link" href="{prof}#{p[0]}">{t("Xem dự án")} {t(p[1])}</a></div>' for p in F[:3])
     cvs = "".join(f'<a class="btn{" on" if c == lang else ""}" href="{up}{path(c, "cv")}" lang="{c}">{LANGS[c]["name"]}</a>' for c in LANGS)
     page("home", "Vương Văn Thông – Kỹ sư Odoo ERP", "Portfolio của Vương Văn Thông, kỹ sư phần mềm Odoo ERP: sản xuất, kho, thương mại, tích hợp hệ thống và AI.", f'''<section id="top" class="band blue"><div class="in"><div>
@@ -131,11 +132,12 @@ def build(lang):
 <section id="thoigian" class="band blue"><div class="in"><h2>{t("Từ chấm công năm 2023 đến sản xuất và giá thành năm 2026")}</h2><div class="ax"><div>{years}</div></div><ul class="tl">{bars}</ul><p class="key">{t("Màu cam: dự án đang tiếp tục.")}</p></div></section>
 <section id="nghiencuu" class="band"><div class="in"><h2>{t("Nghiên cứu và sản phẩm riêng")}</h2><div class="own">
 <div id="banve"><h3>{t("AI đọc bản vẽ và lập báo giá trên Odoo 19")}</h3>
-<p>{t("Đồ án tốt nghiệp, nhóm hai người, Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn. Đang thực hiện.")}</p>
+<p>{t("Dự án nghiên cứu, nhóm hai người.")}</p>
 <p>{t("Hệ thống nhận bản vẽ nội thất PDF hoặc DXF, nhận diện sản phẩm, đối chiếu với danh mục và chuẩn bị báo giá nháp. Mỗi kết quả kèm vị trí nguồn trên bản vẽ để nhân viên kiểm tra và xác nhận.")}</p>
 {flow(["Bản vẽ PDF, DXF", "AI nhận diện", "Đối chiếu danh mục", "Người kiểm tra", "Báo giá Odoo"])}
 <p class="tech">{t("FastAPI, Next.js, PostgreSQL và pgvector, YOLO, Docker, OWL")}</p></div>
-<div><div><h3>Odoo Barcode Scanner</h3><p>{t("Tiện ích Chrome giả lập máy quét mã vạch USB, giúp kiểm thử ứng dụng Barcode của Odoo mà không cần phần cứng. Quét bằng camera hoặc hình ảnh, tạo mã Code 128, EAN, GS1 và QR.")}</p></div>
+<div><div id="reel"><h3>Reel Maker</h3><p>{t("Ứng dụng desktop biến video đã quay thành reel dọc: nhận diện lời nói ngay trên máy, AI chọn đoạn và bỏ câu vấp, tự chạy phụ đề theo từng chữ, rồi mở trên timeline để chỉnh và xuất.")}</p><p class="tech">Rust, Axum, JavaScript, WebKitGTK, Whisper, FFmpeg</p></div>
+<div><h3>Odoo Barcode Scanner</h3><p>{t("Tiện ích Chrome giả lập máy quét mã vạch USB, giúp kiểm thử ứng dụng Barcode của Odoo mà không cần phần cứng. Quét bằng camera hoặc hình ảnh, tạo mã Code 128, EAN, GS1 và QR.")}</p></div>
 <div><h3>SketchOn</h3><p>{t("Tiện ích Chrome để vẽ và ghi chú trực tiếp lên trang web, chụp vùng chọn, sắp xếp vào sổ tay và xuất PDF, Word, Excel.")}</p></div></div>
 </div></div></section>
 <section id="congnghe" class="band" style="padding-top:0"><div class="in"><h2>{t("Công nghệ và ngôn ngữ")}</h2><dl>{tech}</dl></div></section>''')
@@ -151,11 +153,12 @@ def build(lang):
 <div class="cv"><aside>{photo}<h1>Vương Văn Thông</h1><p class="role">{t("Kỹ sư phần mềm Odoo ERP")}</p>
 <h2>{t("Liên hệ")}</h2><p><a href="mailto:{MAIL}">{MAIL}</a></p><p><a href="https://github.com/KuriKosho">github.com/KuriKosho</a></p><p><a href="{URL}{L["dir"]}">kurikosho.github.io/my_resume</a></p>
 {skills}
-<h2>{t("Học vấn")}</h2><p>{t("Công nghệ thông tin (Cử nhân)")}</p><p>{t("Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn. Đang làm đồ án tốt nghiệp.")}</p></aside>
+<h2>{t("Học vấn")}</h2><p>{t("Công nghệ thông tin")}</p><p>{t("Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn")}</p></aside>
 <div class="body"><h2>{t("Tóm tắt")}</h2><p>{t("Hơn 3 năm phát triển phần mềm gồm ERP, web, di động và ứng dụng AI. Có kinh nghiệm phân tích yêu cầu, ánh xạ quy trình vào Odoo, phát triển module, tích hợp hệ thống ngoài và hỗ trợ triển khai. Làm việc trực tiếp với khách hàng để chuyển yêu cầu nghiệp vụ thành giải pháp kỹ thuật.")}</p>
 <h2>{t("Kinh nghiệm dự án")}</h2>{jobs}
 <h2>{t("Nghiên cứu và sản phẩm riêng")}</h2>
-<article class="job"><header><h3>{t("AI đọc bản vẽ và lập báo giá trên Odoo 19")}</h3><span>{t("Đồ án tốt nghiệp, nhóm hai người")}</span></header><ul><li>{t("Nhận diện sản phẩm từ bản vẽ PDF, DXF, đối chiếu danh mục và tạo báo giá nháp để người dùng xác nhận")}</li><li>FastAPI, Next.js, PostgreSQL, pgvector, YOLO</li></ul></article>
+<article class="job"><header><h3>{t("AI đọc bản vẽ và lập báo giá trên Odoo 19")}</h3><span>{t("Dự án nghiên cứu, nhóm hai người")}</span></header><ul><li>{t("Nhận diện sản phẩm từ bản vẽ PDF, DXF, đối chiếu danh mục và tạo báo giá nháp để người dùng xác nhận")}</li><li>FastAPI, Next.js, PostgreSQL, pgvector, YOLO</li></ul></article>
+<article class="job"><header><h3>Reel Maker</h3><span>{t("Ứng dụng desktop")}</span></header><ul><li>{t("Nhận diện lời nói trên máy, AI chọn đoạn, phụ đề theo từng chữ, chỉnh trên timeline")}</li></ul></article>
 <article class="job"><header><h3>Odoo Barcode Scanner, SketchOn</h3><span>{t("Tiện ích Chrome")}</span></header><ul><li>{t("Giả lập máy quét mã vạch để kiểm thử Odoo; vẽ và ghi chú trực tiếp trên trang web")}</li></ul></article>
 </div></div>''', contact=False)
     return [(L["dir"] + "cv.html", L["cv_pdf"]), (L["dir"] + prof, L["profile_pdf"])]
