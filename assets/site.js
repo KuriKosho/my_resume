@@ -4,7 +4,6 @@ const projects = [...document.querySelectorAll('#duan article')];
 function show(key) {
   buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === key));
   projects.forEach(a => { a.hidden = key !== 'all' && !a.dataset.g.split(' ').includes(key); });
-  document.querySelector('.more').hidden = !document.querySelector('.more article:not([hidden])');
 }
 if (buttons.length) {
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.f)));

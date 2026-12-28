@@ -108,8 +108,7 @@ def build(lang):
     feat = "".join(f'''
 <article id="{p[0]}" data-g="{p[4]}"><header><h3>{t(p[3])}</h3><p>{when(p)}</p></header>
 <div><p>{t(p[7])}</p><ul>{items(p[8])}</ul>
-{flow(p[9])}<p class="tech">{t(p[10])}</p></div></article>''' for p in F)
-    more = "".join(f'<article id="{p[0]}" data-g="{p[4]}"><h3>{t(p[3])}</h3><p class="when">{when(p)}</p><p>{t(p[7])}</p></article>' for p in M)
+{flow(p[9])}<p class="tech">{t(p[10])}</p></div></article>''' for p in F + M)
     start, stop = 2023 * 12 + 3, 2026 * 12 + 12  # trục thời gian: 04/2023 đến 12/2026
     pct = lambda n: f"{n / (stop - start) * 100:.1f}%"
 
@@ -127,8 +126,8 @@ def build(lang):
     page("profile", "Hồ sơ năng lực – Vương Văn Thông", "Hồ sơ năng lực Odoo ERP: năng lực, 13 dự án, dòng thời gian, nghiên cứu AI và công nghệ.", f'''<section class="band blue phead"><div class="in">{photo}<h1>{t("Hồ sơ năng lực")}</h1><p class="lead">{t("Vương Văn Thông, kỹ sư phần mềm Odoo ERP. Phân tích nghiệp vụ, phát triển module, tích hợp và triển khai cho sản xuất, kho và thương mại.")}</p>
 <div class="act"><a class="btn on" href="{profile_pdf}" download>{t("Tải PDF")}</a><a class="btn" href="#duan">{t("Dự án")}</a><a class="btn" href="#thoigian">{t("Thời gian")}</a><a class="btn" href="#nghiencuu">{t("Nghiên cứu")}</a><a class="btn" href="#congnghe">{t("Công nghệ")}</a></div>{facts}</div></section>
 <section id="nangluc" class="band"><div class="in"><h2>{t("Năng lực")}</h2><div class="caps">{caps}</div></div></section>
-<section id="duan" class="band" style="padding-top:0"><div class="in"><h2>{t("Dự án tiêu biểu")}</h2>
-<div class="filt" role="group" aria-label="{t("Lọc dự án theo lĩnh vực")}">{filt}</div><div class="feat">{feat}</div><div class="more">{more}</div></div></section>
+<section id="duan" class="band" style="padding-top:0"><div class="in"><h2>{t("Dự án")}</h2>
+<div class="filt" role="group" aria-label="{t("Lọc dự án theo lĩnh vực")}">{filt}</div><div class="feat">{feat}</div></div></section>
 <section id="thoigian" class="band blue"><div class="in"><h2>{t("Từ chấm công năm 2023 đến sản xuất và giá thành năm 2026")}</h2><div class="ax"><div>{years}</div></div><ul class="tl">{bars}</ul><p class="key">{t("Màu cam: dự án đang tiếp tục.")}</p></div></section>
 <section id="nghiencuu" class="band"><div class="in"><h2>{t("Nghiên cứu và sản phẩm riêng")}</h2><div class="own">
 <div id="banve"><h3>{t("AI đọc bản vẽ và lập báo giá trên Odoo 19")}</h3>
